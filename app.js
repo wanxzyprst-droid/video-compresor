@@ -92,6 +92,7 @@ start.addEventListener('click', async () => {
         return {
           width: even(sourceW * scale),
           height: even(sourceH * scale),
+          fit: 'contain',
           frameRate: 60,
           codec: 'avc',
           quality: new Quality({ bitrate: 17_000_000 }),
