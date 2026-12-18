@@ -15,60 +15,47 @@
     <header class="top">
       <div class="brandmark">W</div>
       <div><div class="eyebrow">WANXZYY STUDIO</div><h1>Video Compressor</h1></div>
-      <span class="offline"><i></i> OFFLINE READY</span>
+      <span class="offline"><i></i> LOCAL MODE</span>
     </header>
-
     <section class="hero">
       <div class="eyebrow">IPHONE 13 OPTIMIZED</div>
       <h2>Keep the detail.<br><span>Lose the excess.</span></h2>
-      <p>2K → 1080p · 60 FPS · Adaptive VBR</p>
+      <p>2K → 1080p · 60 FPS · H.264</p>
     </section>
-
     <section class="panel">
       <div class="section-title">01 / Processing engine</div>
-      <label class="engine selected" data-engine="auto">
-        <input type="radio" name="engine" value="auto" checked>
-        <span class="radio"></span><span class="engine-copy"><b>Automatic</b><small>Choose the best available engine</small></span>
-        <em>RECOMMENDED</em>
-      </label>
-      <label class="engine" data-engine="webcodecs">
-        <input type="radio" name="engine" value="webcodecs">
-        <span class="radio"></span><span class="engine-copy"><b>WebCodecs</b><small>Browser encoder · hardware preferred</small></span>
-        <em id="web-status">CHECKING</em>
-      </label>
-      <label class="engine disabled" data-engine="avfoundation">
-        <input type="radio" name="engine" value="avfoundation" disabled>
-        <span class="radio"></span><span class="engine-copy"><b>AVFoundation</b><small>Native iOS wrapper required</small></span>
-        <em>NATIVE APP ONLY</em>
-      </label>
-      <p class="hint" id="engine-note">Automatic will use WebCodecs when available. AVFoundation cannot run inside ordinary Safari.</p>
+      <div class="engine selected"><span class="radio"></span><span class="engine-copy"><b>WebCodecs</b><small>Hardware acceleration preferred</small></span><em id="web-status">CHECKING</em></div>
+      <p class="hint">Encoding lokal di perangkat. Tidak ada upload video dan tidak memakai FFmpeg WASM.</p>
     </section>
-
     <section class="panel">
       <div class="section-title">02 / Source video</div>
       <label class="drop" for="video-file">
-        <div class="upload-icon">＋</div>
-        <b>Select video</b>
-        <span>MP4 or MOV · stored locally</span>
+        <div class="upload-icon">＋</div><b>Select video</b><span>MP4 or MOV · stored locally</span>
         <input id="video-file" type="file" accept="video/mp4,video/quicktime,.mp4,.mov">
       </label>
       <div id="file-info" class="file-info hidden"></div>
     </section>
-
     <section class="panel settings">
       <div class="section-title">03 / Output settings</div>
-      <div class="setting"><span>Resolution</span><b>1920 × 1080</b></div>
+      <div class="setting"><span>Resolution</span><b>1080p · aspect preserved</b></div>
       <div class="setting"><span>Frame rate</span><b>60 FPS</b></div>
       <div class="setting"><span>Codec</span><b>H.264 (AVC)</b></div>
-      <div class="setting"><span>Rate control</span><b>Adaptive VBR</b></div>
-      <div class="setting"><span>Bitrate range</span><b>12–22 Mbps</b></div>
-      <div class="setting"><span>Audio</span><b>Preserve source</b></div>
+      <div class="setting"><span>Rate control</span><b>VBR target</b></div>
+      <div class="setting"><span>Target bitrate</span><b>17 Mbps</b></div>
+      <div class="setting"><span>Audio</span><b>Preserve if supported</b></div>
     </section>
-
-    <button class="primary" id="start" disabled>Check engine & prepare</button>
-    <p class="disclaimer" id="status">Select a video to inspect its format and check engine support.</p>
+    <button class="primary" id="start" disabled>Compress video</button>
+    <div id="progress-wrap" class="progress-wrap hidden">
+      <div class="progress-head"><span>LOCAL ENCODING</span><b id="progress-label">0%</b></div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </div>
+    <section id="result" class="result hidden">
+      <b>MP4 ready</b><div id="result-name" class="result-name"></div><p id="result-info"></p>
+      <button id="save-result" class="save-button">Save MP4 to iPhone</button>
+    </section>
+    <p class="disclaimer" id="status">Pilih video untuk memeriksa dukungan WebCodecs.</p>
     <footer>WANXZYY · LOCAL PROCESSING · NO UPLOAD</footer>
   </main>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
